@@ -1,0 +1,14 @@
+{
+  "total_records": 395,
+  "total_columns": 6,
+  "completeness": {
+    "trial_id": 100.0,
+    "title": 98.9873417721519,
+    "status": 98.9873417721519,
+    "sponsor": 98.9873417721519,
+    "summary": 98.9873417721519,
+    "related_publications_count": 100.0
+  },
+  "consistency": {},
+  "duplicate_rate": 0.0
+}

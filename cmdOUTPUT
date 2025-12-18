@@ -1,0 +1,71 @@
+(gcn4060) PS D:\AI\BAI\dealdata> & D:/anaconda3/envs/gcn4060/python.exe d:/AI/BAI/dealdata/data_cleaning_integration.py
+============================================================
+数据采集与集成中的AI技术应用
+方向4：数据清洗与集成
+============================================================
+
+[步骤 1] 加载数据...
+✓ Clinical trials: (391, 19)
+✓ PubMed literature: (947, 10)
+✓ Vaccine trials: (139, 30)
+
+[步骤 2] 传统NLP数据清洗...
+[清洗日志] 文本清洗: 列 Title: 完成去空白和特殊字符
+[清洗日志] 文本清洗: 列 Summary: 完成去空白和特殊字符
+[清洗日志] 文本清洗: 列 Primary_Outcome: 完成去空白和特殊字符
+[清洗日志] 日期标准化: 列 Start_Date: 189 个有效日期
+[清洗日志] 日期标准化: 列 Completion_Date: 179 个有效日期
+[清洗日志] 年龄标准化: Min_Age: 提取了 377 个有效值
+[清洗日志] 年龄标准化: Max_Age: 提取了 349 个有效值
+[清洗日志] 缺失值处理: 列 Phase: 填充 0 个缺失值为 'UNKNOWN'
+[清洗日志] 缺失值处理: 列 Collaborators: 填充 306 个缺失值为 'N/A'
+[清洗日志] 缺失值处理: 列 Countries: 填充 25 个缺失值为 'N/A'
+[清洗日志] 文本清洗: 列 Title: 完成去空白和特殊字符
+[清洗日志] 文本清洗: 列 Authors: 完成去空白和特殊字符
+[清洗日志] 文本清洗: 列 Journal: 完成去空白和特殊字符
+[清洗日志] 日期标准化: 列 Publication_Date: 415 个有效日期
+[清洗日志] 文本清洗: 列 Title: 完成去空白和特殊字符
+[清洗日志] 文本清洗: 列 Brief_Summary: 完成去空白和特殊字符
+[清洗日志] 文本清洗: 列 Vaccine_Name: 完成去空白和特殊字符
+[清洗日志] 日期标准化: 列 Start_Date: 63 个有效日期
+[清洗日志] 日期标准化: 列 Completion_Date: 59 个有效日期
+[清洗日志] 年龄标准化: Min_Age: 提取了 137 个有效值
+[清洗日志] 年龄标准化: Max_Age: 提取了 135 个有效值
+✓ 传统NLP清洗完成，记录了 21 个操作
+
+[步骤 3] LLM增强数据清洗...
+注意: 如果未安装Ollama，将使用模拟模式
+✓ LLM客户端初始化成功，使用模型: llama3.2
+提取疫苗名称示例...
+调试信息 - LLM响应: model='llama3.2' created_at='2025-12-18T10:20:54.9680973Z' done=True done_reason='stop' total_duration=8049664100 load_duration=7460013800 prompt_eval_count=146 prompt_eval_duration=205249200 eval_count=11 eval_duration=373499100 message=Message(role='assistant', content='4CMenB (Bexsero)', thinking=None, images=None, tool_name=None, tool_calls=None) logprobs=None
+  样本 1: ['4CMenB (Bexsero)']
+调试信息 - LLM响应: model='llama3.2' created_at='2025-12-18T10:20:55.4139713Z' done=True done_reason='stop' total_duration=441415900 load_duration=85324000 prompt_eval_count=138 prompt_eval_duration=174979300 eval_count=5 eval_duration=173940800 message=Message(role='assistant', content='Menhycia', thinking=None, images=None, tool_name=None, tool_calls=None) logprobs=None
+  样本 2: ['Menhycia']
+调试信息 - LLM响应: model='llama3.2' created_at='2025-12-18T10:20:55.8196659Z' done=True done_reason='stop' total_duration=402112400 load_duration=80793600 prompt_eval_count=129 prompt_eval_duration=172393100 eval_count=5 eval_duration=145368900 message=Message(role='assistant', content='GSK134612', thinking=None, images=None, tool_name=None, tool_calls=None) logprobs=None
+  样本 3: ['GSK134612']
+
+[步骤 4] 数据集成...
+[集成日志] 数据合并: 合并后数据集大小: (395, 52), 来自clinical: 391, 来自vaccine: 139
+[集成日志] 模式统一: 创建统一模式，包含 5 列
+[集成日志] 去重: 移除 0 条重复记录
+[集成日志] 文献丰富: 添加了文献计数信息，平均每个试验关联 529.6 篇文献
+✓ 数据集成完成，最终数据集大小: (395, 6)
+
+[步骤 5] 数据质量分析...
+
+质量报告摘要:
+  总记录数: 395
+  总列数: 6
+  平均完整性: 99.3%
+  重复率: 0.00%
+质量报告图表已保存: ./images/data_quality_report.png
+
+[步骤 6] 保存清洗后的数据...
+✓ 统一数据集已保存: cleaned_integrated_data.csv
+✓ 各数据集清洗版本已保存
+✓ 质量报告已保存: quality_report.json
+✓ 处理日志已保存: processing_logs.json
+
+============================================================
+数据清洗与集成流程完成！
+============================================================
